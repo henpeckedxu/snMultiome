@@ -1,9 +1,4 @@
 #!/usr/bin/env python
-# coding: utf-8
-
-# In[1]:
-
-
 import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
@@ -26,16 +21,10 @@ from scipy.stats import norm
 from matplotlib import gridspec
 
 
-# In[27]:
-
-
 ##read raw data##
-wdir = '/Users/jialexu/Desktop/Project2GWAS-BehvaioralGenetics/doc/submission_2025/Supplementary_tables/'
+wdir = './data/'
 df_arena_new = pd.read_excel(wdir+'Table S3 Behavior data of selective breeding.xlsx', sheet_name = 'raw data')
 df_arena_new.head()
-
-
-# In[31]:
 
 
 ##read normalized data##
@@ -43,9 +32,6 @@ df_behavior_norm = df_arena_new.copy()
 for param in df_arena_new.select_dtypes(include='number').columns:
     df_behavior_norm[param+'_norm'] = (df_behavior_norm[param]-df_behavior_norm[param].mean())/df_behavior_norm[param].std()
 df_behavior_norm
-
-
-# In[103]:
 
 
 ##plot normalized data##
@@ -106,9 +92,6 @@ for i,param in enumerate(params):
     ax1.legend("",frameon=False, loc = [0, 0.9])
 
 plt.show()
-
-
-# In[117]:
 
 
 ##plot raw data##
@@ -178,9 +161,6 @@ for i,param in enumerate(params):
     ax1.legend("",frameon=False, loc = [0, 0.9])
 
 plt.show()
-
-
-# In[ ]:
 
 
 ########################
